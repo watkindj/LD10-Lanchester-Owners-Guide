@@ -5,8 +5,8 @@
     <application
         android:allowBackup="true"
         android:label="Lanchester LD10"
-        android:icon="@drawable/appicon"
-        android:roundIcon="@drawable/appicon"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/LD10Theme"
         android:usesCleartextTraffic="true">
