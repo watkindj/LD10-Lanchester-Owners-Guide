@@ -2,7 +2,7 @@
 <resources>
     <style name="LD10Theme" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowSplashScreenBackground">#123821</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ld10logo_cream</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
         <item name="android:windowSplashScreenIconBackgroundColor">#123821</item>
     </style>
 </resources>
