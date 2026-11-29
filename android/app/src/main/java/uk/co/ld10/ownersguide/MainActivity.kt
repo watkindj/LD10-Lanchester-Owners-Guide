@@ -3,6 +3,8 @@ package uk.co.ld10.ownersguide
 
 import android.app.Activity
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.graphics.Color
 import android.net.Uri
 import android.view.View
@@ -61,14 +63,51 @@ class MainActivity : Activity() {
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    super.onCreate(savedInstanceState)
 
-        window.statusBarColor = green
-        window.navigationBarColor = green
+    window.statusBarColor = green
+    window.navigationBarColor = green
 
+    showCustomSplash()
+
+    Handler(Looper.getMainLooper()).postDelayed({
         buildScreen()
         showHome()
+    }, 1600)
+}
+    private fun showCustomSplash() {
+    val splash = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = android.view.Gravity.CENTER
+        setBackgroundColor(green)
     }
+
+    val logo = ImageView(this).apply {
+        setImageResource(R.drawable.ld10logo_cream)
+        scaleType = ImageView.ScaleType.FIT_CENTER
+        adjustViewBounds = true
+    }
+
+    val script = ImageView(this).apply {
+        setImageResource(R.drawable.ld10script_cream)
+        scaleType = ImageView.ScaleType.FIT_CENTER
+        adjustViewBounds = true
+    }
+
+    splash.addView(logo, LinearLayout.LayoutParams(
+        (280 * resources.displayMetrics.density).toInt(),
+        LinearLayout.LayoutParams.WRAP_CONTENT
+    ))
+
+    splash.addView(script, LinearLayout.LayoutParams(
+        (210 * resources.displayMetrics.density).toInt(),
+        LinearLayout.LayoutParams.WRAP_CONTENT
+    ).apply {
+        topMargin = (16 * resources.displayMetrics.density).toInt()
+    })
+
+    setContentView(splash)
+}
 
     private fun buildScreen() {
         val root = LinearLayout(this).apply {
